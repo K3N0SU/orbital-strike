@@ -1,0 +1,23 @@
+name: CustomOrbital
+version: '${version}'
+main: dev.k3n0su.customorbital.CustomOrbitalPlugin
+api-version: '1.21'
+description: Orbital strike cannon with 30 different payloads.
+author: K3N0SU
+
+commands:
+  orbital:
+    description: Open the orbital arsenal, hand out rods, or fire a strike directly.
+    usage: /orbital [menu|give <type> [player]|fire <type> [x y z [world]]|list|reload]
+    aliases: [os, strike]
+
+permissions:
+  customorbital.use:
+    description: Fire a targeting rod that you are already holding.
+    default: op
+  customorbital.menu:
+    description: Open the arsenal menu and give yourself rods, and use /orbital fire.
+    default: op
+  customorbital.reload:
+    description: Reload the CustomOrbital configuration.
+    default: op

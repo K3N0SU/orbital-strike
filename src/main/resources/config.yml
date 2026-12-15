@@ -1,0 +1,295 @@
+global:
+  break-blocks: true
+  power-scale: 1.0
+  max-target-range: 200
+  impact-delay-ticks: 60
+  spawn-height: 50
+  entities-per-tick: 40
+  max-entities-per-strike: 600
+  max-concurrent-strikes: 0
+  consume-rod: true
+  disabled-worlds: []
+
+messages:
+  no-permission: "<red>You do not have permission to do that."
+  no-target: "<red>No valid target within <white><range></white> blocks."
+  unknown-strike: "<red>Unknown strike '<white><strike></white>'. Try <white>/orbital list</white>."
+  unknown-player: "<red>Player '<white><player></white>' is not online."
+  player-only: "<red>That has to be run by a player, or with explicit coordinates."
+  bad-coords: "<red>Usage: <white>/orbital fire TYPE [x y z] [world]</white>"
+  disabled-world: "<red>Orbital strikes are disabled in this world."
+  disabled-strike: "<red>The <white><strike></white> payload is disabled in the config."
+  too-many-strikes: "<red>Too many strikes already in flight. Wait for one to finish."
+  rod-given: "<green>Received <white><amount></white>x <reset><strike><green>."
+  incoming: "<dark_red><bold>INCOMING</bold> <reset><strike> <gray>at <white><x> <y> <z>"
+  reloaded: "<green>CustomOrbital reloaded: <white><count></white> payloads, <white><active></white> in flight."
+  usage: "<gray>Usage: <white>/<label> menu | give TYPE [player] | fire TYPE [x y z] | list | reload</white>"
+  list-header: "<gold><count> orbital payloads:"
+  list-entry: "<gray>- <white><id> <dark_gray>— <gray><description>"
+
+strikes:
+  nuke:
+    enabled: true
+    rings: 8
+    tnt-per-ring: 3
+    ring-spacing: 4.0
+    drop-speed: 1.0
+    fuse-jitter: 20
+    shockwave-rings: 6
+
+  stab:
+    enabled: true
+    depth: 320
+    spacing: 3
+    tnt-per-step: 5
+    fuse-ticks: 10
+
+  cluster:
+    enabled: true
+    first-split: 8
+    second-split: 6
+    spread: 0.55
+
+  carpet_run:
+    enabled: true
+    length: 120
+    step: 4.0
+    width: 4.0
+    tnt-per-step: 2
+    ticks-per-step: 2
+    drop-speed: 1.0
+
+  spiral_drill:
+    enabled: true
+    radius: 3.5
+    degrees-per-step: 25
+    drop-per-step: 2.0
+    steps: 100
+    arms: 2
+    ticks-per-step: 2
+
+  mass_driver:
+    enabled: true
+    power: 25
+    descent-ticks: 10
+    start-height: 140
+    debris-radius: 9
+    debris-count: 60
+
+  creeper_rain:
+    enabled: true
+    count: 60
+    radius: 14
+    per-wave: 4
+    ticks-per-wave: 3
+    charged: true
+    height: 60
+
+  chicken_bomb:
+    enabled: true
+    count: 40
+    radius: 12
+    per-wave: 4
+    ticks-per-wave: 4
+    drop-speed: 0.8
+    fuse-jitter: 12
+    height: 60
+
+  ghast_fleet:
+    enabled: true
+    ghasts: 6
+    radius: 18
+    height: 40
+    volleys: 10
+    ticks-per-volley: 20
+    scatter: 5.0
+
+  drop_pods:
+    enabled: true
+    pods: 4
+    troops-per-pod: 4
+    radius: 8
+    descent-ticks: 12
+    start-height: 90
+    impact-power: 3.0
+
+  wither_storm:
+    enabled: true
+    count: 1
+    height: 12
+    radius: 6
+    ticks-between: 30
+
+  breeze_barrage:
+    enabled: true
+    wind-charges: 90
+    breezes: 4
+    radius: 14
+    height: 45
+    per-wave: 6
+    ticks-per-wave: 3
+    breeze-lifetime-ticks: 300
+
+  skull_halo:
+    enabled: true
+    skulls: 20
+    radius: 12
+    height: 100
+    speed: 2.0
+    charged: true
+    ticks-between-skulls: 2
+    hold-ticks: 20
+    rings: 1
+
+  railgun:
+    enabled: true
+    width: 3
+    damage: 200
+    beam-top: 200
+
+  arrow_rain:
+    enabled: true
+    count: 600
+    radius: 12
+    height: 60
+    per-wave: 25
+    ticks-per-wave: 2
+    speed: 2.5
+    damage: 6.0
+    poison-seconds: 6
+
+  trident_storm:
+    enabled: true
+    count: 40
+    radius: 12
+    height: 55
+    ticks-between: 4
+    speed: 2.5
+    damage: 12.0
+    lightning: true
+
+  fireball_barrage:
+    enabled: true
+    count: 30
+    ticks-between: 4
+    standoff: 70
+    height: 45
+    scatter: 7.0
+    yield: 3.0
+
+  shulker_swarm:
+    enabled: true
+    waves: 8
+    ticks-per-wave: 10
+    bullets-per-target: 2
+    radius: 16
+    height: 30
+    slam-speed: 3.0
+
+  lightning_storm:
+    enabled: true
+    bolts: 70
+    radius: 20
+    degrees-per-bolt: 47
+    start-period: 8
+    end-period: 1
+
+  meteor_shower:
+    enabled: true
+    count: 35
+    radius: 18
+    height: 70
+    ticks-between: 5
+    power: 4.0
+    lean: 0.45
+    fire: true
+
+  firestorm:
+    enabled: true
+    radius: 20
+    ring-step: 2.0
+    ticks-per-ring: 4
+    lava-chance: 0.06
+    burn-seconds: 10
+
+  tsunami:
+    enabled: true
+    radius: 22
+    ring-step: 2.0
+    ticks-per-ring: 3
+    wall-height: 4
+    push: 1.1
+    drain: true
+    drain-after-seconds: 12
+
+  cryo_strike:
+    enabled: true
+    radius: 16
+    ring-step: 1.5
+    ticks-per-ring: 2
+    freeze-seconds: 10
+    slowness-amplifier: 3
+    blue-ice-chance: 0.35
+
+  acid_rain:
+    enabled: true
+    clouds: 24
+    radius: 16
+    ticks-between-clouds: 8
+    cloud-seconds: 20
+    cloud-radius: 3.5
+    corrosion-passes: 4
+    ticks-per-corrosion-pass: 30
+    corrosion-chance: 0.5
+
+  black_hole:
+    enabled: true
+    duration-ticks: 100
+    radius: 20
+    pull: 0.9
+    blocks-per-tick: 6
+    implosion-power: 12
+
+  terrain_flip:
+    enabled: true
+    radius: 12
+    depth: 4
+    blocks-per-tick: 30
+    lift: 1.1
+    spread: 0.35
+
+  levitate_slam:
+    enabled: true
+    radius: 18
+    rise-seconds: 5
+    levitation-amplifier: 6
+    slam-speed: 3.5
+    slam-damage: 0
+
+  sonic_boom:
+    enabled: true
+    waves: 3
+    ticks-between-waves: 30
+    radius: 26
+    ring-step: 2.5
+    ticks-per-ring: 1
+    damage: 14
+    knockback: 2.2
+
+  glass_cannon:
+    enabled: true
+    radius: 12
+    hold-ticks: 30
+    shatter-batches: 10
+    tinted: false
+
+  sculk_bloom:
+    enabled: true
+    radius: 18
+    ring-step: 1.5
+    ticks-per-ring: 3
+    sensor-chance: 0.05
+    shrieker-chance: 0.03
+    vein-chance: 0.25
+    catalyst: true
+    spawn-warden: false
